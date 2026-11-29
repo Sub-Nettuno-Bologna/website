@@ -47,6 +47,14 @@ const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site).href;
 <!doctype html>
 <html lang="it">
   <head>
+    <!-- Google Tag Manager -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KR2XP3K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="sitemap" href="/sitemap-index.xml" />
