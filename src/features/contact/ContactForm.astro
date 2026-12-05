@@ -11,6 +11,15 @@ export interface Props {
   formDefaultMessage?: string;
   submitButtonText?: string;
   formHiddenFields?: Record<string, string>;
+  /** Mostra le etichette sopra i campi invece di lasciarle solo agli screen reader. */
+  showLabels?: boolean;
+  /** Scelta iniziale a pulsanti: il valore viene inviato come `name`, il messaggio precompila il testo. */
+  choice?: {
+    legend: string;
+    name: string;
+    options: { id: string; label: string; value: string; message: string }[];
+  };
+  class?: string;
 }
 
 const {
@@ -20,20 +29,25 @@ const {
   formDefaultMessage,
   submitButtonText,
   formHiddenFields = {},
+  showLabels = false,
+  choice,
+  class: className,
 } = Astro.props;
 
 // Fallback to pagesData if props not provided (backward compatibility)
 const title = formTitle ?? pagesData.contact.form.title;
 const description = formDescription ?? pagesData.contact.form.description;
 const fieldsPlaceholder = formFieldsPlaceholder ?? pagesData.contact.form.fieldsPlaceholder;
-const defaultMessage = formDefaultMessage ?? pagesData.contact.form.defaultMessage;
+const defaultMessage =
+  choice?.options[0]?.message ?? formDefaultMessage ?? pagesData.contact.form.defaultMessage;
 const submitButton = submitButtonText ?? pagesData.contact.form.submitButton;
+const labelClass = showLabels ? "block text-sm font-bold text-primary mb-1.5" : "sr-only";
 ---
 
 <form
   id="contact-form"
   name="contact"
-  class="space-y-4 px-6 md:px-12 lg:px-24 xl:px-32 mx-auto max-w-2xl"
+  class={className ?? "space-y-4 px-6 md:px-12 lg:px-24 xl:px-32 mx-auto max-w-2xl"}
   aria-labelledby="contact-form-title"
 >
   <div class="hidden">
@@ -71,30 +85,56 @@ const submitButton = submitButtonText ?? pagesData.contact.form.submitButton;
     <p class="font-medium" id="error-text">Si è verificato un errore. Riprova più tardi.</p>
   </div>
 
-  <label for="contact-name" class="sr-only">{fieldsPlaceholder.name}</label>
+  {
+    choice && (
+      <fieldset>
+        <legend class="block text-sm font-bold text-primary mb-1.5">{choice.legend}</legend>
+        <div class="grid grid-cols-2 gap-2">
+          {choice.options.map((option, index) => (
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                class="peer sr-only"
+                name={choice.name}
+                value={option.value}
+                data-choice={option.id}
+                data-message={option.message}
+                checked={index === 0}
+              />
+              <span class="flex min-h-13 items-center justify-center rounded-xl border-2 border-primary font-bold text-primary transition-colors peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                {option.label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  <label for="contact-name" class={labelClass}>{fieldsPlaceholder.name}</label>
   <Input
     id="contact-name"
     name="name"
-    placeholder={fieldsPlaceholder.name}
+    placeholder={showLabels ? undefined : fieldsPlaceholder.name}
     autocomplete="name"
     required
   />
-  <label for="contact-email" class="sr-only">{fieldsPlaceholder.email}</label>
+  <label for="contact-email" class={labelClass}>{fieldsPlaceholder.email}</label>
   <Input
     id="contact-email"
     name="email"
     type="email"
-    placeholder={fieldsPlaceholder.email}
+    placeholder={showLabels ? undefined : fieldsPlaceholder.email}
     autocomplete="email"
     required
   />
-  <label for="contact-phone" class="sr-only">{fieldsPlaceholder.phone}</label>
-  <Input id="contact-phone" name="phone" placeholder={fieldsPlaceholder.phone} autocomplete="tel" />
-  <label for="contact-message" class="sr-only">{fieldsPlaceholder.message}</label>
+  <label for="contact-phone" class={labelClass}>{fieldsPlaceholder.phone}</label>
+  <Input id="contact-phone" name="phone" placeholder={showLabels ? undefined : fieldsPlaceholder.phone} autocomplete="tel" />
+  <label for="contact-message" class={labelClass}>{fieldsPlaceholder.message}</label>
   <Textarea
     id="contact-message"
     name="message"
-    placeholder={fieldsPlaceholder.message}
+    placeholder={showLabels ? undefined : fieldsPlaceholder.message}
     rows={3}
     value={defaultMessage}
     required
@@ -120,6 +160,17 @@ const submitButton = submitButtonText ?? pagesData.contact.form.submitButton;
   const errorMessage = document.getElementById("error-message") as HTMLDivElement;
   const errorText = document.getElementById("error-text") as HTMLParagraphElement;
   const botField = document.getElementById("bot-field") as HTMLInputElement;
+
+  // Cambiando scelta si aggiorna il messaggio precompilato, ma non il testo scritto dall'utente.
+  const messageField = form.querySelector<HTMLTextAreaElement>("#contact-message");
+  const choices = Array.from(form.querySelectorAll<HTMLInputElement>("[data-choice]"));
+  choices.forEach((choice) => {
+    choice.addEventListener("change", () => {
+      if (!messageField) return;
+      const isPrefilled = choices.some((other) => other.dataset.message === messageField.value);
+      if (isPrefilled) messageField.value = choice.dataset.message ?? "";
+    });
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

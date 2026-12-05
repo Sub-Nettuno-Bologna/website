@@ -325,27 +325,27 @@ export const pagesData: PagesData = {
       nextSteps: "Continua la tua formazione con i nostri corsi consigliati:",
     },
     messageTemplate: (courseTitle: string) =>
-      `Ciao, sono interessato al corso ${courseTitle}.`,
+      `Ciao, vorrei informazioni sul corso ${courseTitle}.`,
   },
   contact: {
     title: "Contattaci",
     subtitle: {
-      text: "Pronto a iniziare la tua avventura subacquea? Contattaci",
+      text: "Vuoi iniziare la tua avventura subacquea? Contattaci",
       highlight: "la prima prova è gratuita",
       formatted:
-        "Pronto a iniziare la tua avventura subacquea? Contattaci la prima prova è gratuita!",
+        "Vuoi iniziare la tua avventura subacquea? Contattaci: la prima prova è gratuita!",
     },
     form: {
       title: "Scrivici",
       description:
-        "Sei interessato a un corso? Hai domande? Scrivici! O se preferisci, contattaci tramite i nostri social.",
+        "Cerchi informazioni su un corso? Hai domande? Scrivici! O se preferisci, contattaci tramite i nostri social.",
       fieldsPlaceholder: {
         name: "Nome",
         email: "Email",
         phone: "Telefono",
         message: "Il tuo messaggio...",
       },
-      defaultMessage: "Ciao, sono interessato a una lezione di prova gratuita.",
+      defaultMessage: "Ciao, vorrei fare una lezione di prova gratuita.",
       submitButton: "Invia Messaggio",
     },
     contactLabels: {

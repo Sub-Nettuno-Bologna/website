@@ -1,71 +1,291 @@
 ---
+import { Backpack, CalendarDays, Gift, MapPin } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
-import SectionContainer from "@/components/layout/Section.astro";
-import SectionHeader from "@/components/layout/SectionHeader.astro";
-import Card from "@/components/primitives/Card/Card.astro";
-import CardHeader from "@/components/primitives/Card/CardHeader.astro";
-import CardContent from "@/components/primitives/Card/CardContent.astro";
-import ContactSection from "@/features/contact/ContactSection.astro";
-import { MessageCircle, Waves, CheckCircle, Shirt } from "@lucide/astro";
+import ContactForm from "@/features/contact/ContactForm.astro";
+import { pagesData } from "@/data/pages";
+import { getClubData } from "@/services/club";
+import { buildWhatsAppUrl } from "@/lib/contact";
+import { formatOpeningHoursCompact } from "@/lib/formatters";
+
+const club = await getClubData();
+const openingHoursLine = formatOpeningHoursCompact(club?.openingHours) || club?.phoneSchedule;
+const whatsAppMessage =
+  "Ciao, vorrei fare la prova gratuita di subacquea o apnea. Possiamo concordare una data?";
+
+const prefill = (path: string) =>
+  `Ciao, vorrei fare la prova gratuita di ${path}. Possiamo concordare una data?`;
+
+const choice = {
+  legend: "Cosa vuoi provare?",
+  // La scelta viaggia come campagna, così compare nell'oggetto dell'email.
+  name: "campaign",
+  options: [
+    {
+      id: "subacquea",
+      label: "Subacquea",
+      value: "Prova gratuita - Subacquea",
+      message: prefill("subacquea"),
+    },
+    { id: "apnea", label: "Apnea", value: "Prova gratuita - Apnea", message: prefill("apnea") },
+  ],
+};
+
+const facts = [
+  { icon: Gift, term: "Costo", text: "Gratuita, senza impegno" },
+  {
+    icon: MapPin,
+    term: "Dove",
+    text: "Piscina Stadio “Carmen Longo”, Via dello Sport 6, Bologna",
+  },
+  { icon: CalendarDays, term: "Quando", text: "Concordiamo insieme la data" },
+  {
+    icon: Backpack,
+    term: "Porta con te",
+    text: "Costume e asciugamano. L’attrezzatura la fornisce il club.",
+  },
+];
+
+const paths = [
+  {
+    id: "subacquea",
+    title: "Prova subacquea",
+    text: "Respira sott’acqua con le bombole, impara a conoscere l’attrezzatura e prova i primi esercizi in piscina insieme a un istruttore.",
+    button: "Scegli la subacquea",
+    image: "/media/images/prova-gratuita/prova-subacquea",
+    height: 800,
+    alt: "Un istruttore tiene per mano un’allieva con le bombole sott’acqua in piscina",
+    position: "object-[50%_60%]",
+  },
+  {
+    id: "apnea",
+    title: "Prova apnea",
+    text: "Scopri respirazione, rilassamento e primi esercizi di apnea in piscina, sempre seguito dagli istruttori.",
+    button: "Scegli l’apnea",
+    image: "/media/images/prova-gratuita/prova-apnea",
+    height: 675,
+    alt: "Apneisti a bordo vasca parlano tra le corsie della piscina",
+    position: "object-[50%_75%]",
+  },
+];
+
+const steps = [
+  { title: "Scrivici", text: "Indicaci se ti interessa la subacquea o l’apnea." },
+  { title: "Concordiamo", text: "Ti comunichiamo una data e le informazioni necessarie per la prova." },
+  { title: "Prova in piscina", text: "Vieni, prova con un istruttore e valuta insieme a noi il percorso." },
+];
+
+const bring = [
+  { title: "Lo porti tu", text: "Costume e asciugamano." },
+  { title: "Lo fornisce il club", text: "L’attrezzatura necessaria per la prova." },
+  {
+    title: "Certificato medico",
+    text: "Porta il certificato non agonistico, se già disponibile: il club conferma prima della prova cosa serve nel tuo caso.",
+  },
+];
+
+const socials = [
+  { label: "Instagram", url: club?.instagram },
+  { label: "Facebook", url: club?.facebook },
+].filter((social) => social.url);
+
+const wrap = "mx-auto max-w-[1160px] px-6";
+const h2 = "text-3xl md:text-4xl font-extrabold text-primary";
+const contactLink = "inline-flex min-h-11 items-center text-lg font-bold hover:underline";
 ---
 
 <Layout
   title="Prova gratuita sub e apnea a Bologna | Club Sub Nettuno"
   description="Richiedi una prova gratuita di subacquea o apnea in piscina a Bologna. Scrivici: concordiamo insieme giorno e percorso, senza impegno."
+  noWaves
 >
-  <SectionContainer background="gradient-secondary" padding="lg">
-    <SectionHeader
-      title="Prova subacquea e apnea a Bologna"
-      subtitle="La prima prova in piscina è gratuita e senza impegno. Scegli se vuoi avvicinarti alla subacquea con bombole o all’apnea: concordiamo insieme giorno e percorso."
-      headingLevel="h1"
-      hasBreadcrumbs={false}
-      titleSize="xl"
-    />
+  <div class="text-primary">
+    <section class="bg-surface">
+      <div class={`${wrap} grid items-start gap-12 py-14 lg:grid-cols-[1fr_520px]`}>
+        <div class="flex flex-col gap-6">
+          <h1 class="text-[2.125rem] lg:text-[2.75rem] font-extrabold leading-[1.08]">
+            Prova subacquea e apnea a Bologna
+          </h1>
+          <p class="max-w-[54ch] text-lg">
+            La prima prova in piscina è gratuita e senza impegno. Scegli se vuoi avvicinarti alla
+            subacquea con bombole o all’apnea: concordiamo insieme giorno e percorso.
+          </p>
+          <dl class="divide-y divide-surface rounded-2xl bg-white px-6">
+            {
+              facts.map(({ icon: Icon, term, text }) => (
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 py-4">
+                  <dt class="flex w-44 items-center gap-3 font-bold">
+                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent">
+                      <Icon class="size-5" aria-hidden="true" />
+                    </span>
+                    {term}
+                  </dt>
+                  <dd class="flex-[1_1_200px]">{text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="text-sm font-semibold">Affiliati FIPSAS/CMAS · Riconosciuti CONI · A Bologna dal 1984</p>
+        </div>
 
-    <div class="grid max-w-5xl mx-auto gap-8 md:grid-cols-2">
-      <Card class="bg-white">
-        <CardHeader class="text-center">
-          <Waves class="mx-auto h-12 w-12 text-primary" aria-hidden="true" />
-          <h2 class="text-2xl font-semibold leading-none tracking-tight">Prova subacquea</h2>
-        </CardHeader>
-        <CardContent>
-          <p>Respira sott’acqua con le bombole, impara a conoscere l’attrezzatura e prova i primi esercizi in piscina insieme a un istruttore.</p>
-        </CardContent>
-      </Card>
-      <Card class="bg-white">
-        <CardHeader class="text-center">
-          <MessageCircle class="mx-auto h-12 w-12 text-primary" aria-hidden="true" />
-          <h2 class="text-2xl font-semibold leading-none tracking-tight">Prova apnea</h2>
-        </CardHeader>
-        <CardContent>
-          <p>Scopri respirazione, rilassamento e primi esercizi di apnea in piscina, sempre seguito dagli istruttori.</p>
-        </CardContent>
-      </Card>
-    </div>
-  </SectionContainer>
+        <div id="richiesta" class="scroll-mt-28 rounded-3xl bg-white p-5 shadow-xl md:p-8">
+          <ContactForm
+            class="space-y-4"
+            formTitle="Richiedi la prova"
+            formDescription=""
+            formFieldsPlaceholder={{
+              ...pagesData.contact.form.fieldsPlaceholder,
+              phone: "Telefono (facoltativo)",
+              message: "Il tuo messaggio",
+            }}
+            submitButtonText="Richiedi la prova gratuita"
+            showLabels
+            choice={choice}
+          />
+          <p class="mt-3 text-center text-sm">Verifichiamo la disponibilità e ti confermiamo la data.</p>
+        </div>
+      </div>
+    </section>
 
-  <SectionContainer background="white" padding="lg">
-    <SectionHeader title="Come funziona" hasBreadcrumbs={false} titleSize="lg" />
-    <ol class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-      <li><strong>1. Scrivici.</strong> Indicaci se ti interessa la subacquea o l’apnea.</li>
-      <li><strong>2. Concordiamo.</strong> Ti comunichiamo una data e le informazioni necessarie per la prova.</li>
-      <li><strong>3. Prova in piscina.</strong> Vieni, prova con un istruttore e valuta insieme a noi il percorso.</li>
-    </ol>
-    <p class="mx-auto mt-8 max-w-3xl text-center">Dopo la richiesta verifichiamo la disponibilità e ti confermiamo la data della prova.</p>
-  </SectionContainer>
+    <section class={`${wrap} py-16`}>
+      <h2 class={h2}>Scegli la tua prova</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        {
+          paths.map((path) => (
+            <article class="flex flex-col gap-4">
+              <img
+                src={`${path.image}-1200.jpg`}
+                srcset={`${path.image}-640.jpg 640w, ${path.image}-1200.jpg 1200w`}
+                alt={path.alt}
+                width={1200}
+                height={path.height}
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 768px) 540px, 100vw"
+                class={`aspect-[3/2] w-full rounded-2xl object-cover ${path.position}`}
+              />
+              <h3 class="font-display text-2xl font-extrabold">{path.title}</h3>
+              <p class="grow">{path.text}</p>
+              <a
+                href="#richiesta"
+                data-choose={path.id}
+                class="inline-flex min-h-12 items-center self-start rounded-full bg-accent px-6 font-bold text-accent-foreground transition-colors hover:bg-primary hover:text-white"
+              >
+                {path.button}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-  <SectionContainer background="gray" padding="lg">
-    <SectionHeader title="Cosa portare" hasBreadcrumbs={false} titleSize="lg" />
-    <ul class="mx-auto grid max-w-3xl gap-4">
-      <li class="flex items-start gap-3"><CheckCircle class="mt-1 shrink-0" aria-hidden="true" /> <span>Costume e asciugamano.</span></li>
-      <li class="flex items-start gap-3"><CheckCircle class="mt-1 shrink-0" aria-hidden="true" /> <span>L’attrezzatura necessaria per la prova viene fornita dal club.</span></li>
-      <li class="flex items-start gap-3"><Shirt class="mt-1 shrink-0" aria-hidden="true" /> <span>Certificato medico non agonistico, se già disponibile; il club conferma prima della prova cosa serve nel caso specifico.</span></li>
-    </ul>
-  </SectionContainer>
+    <section class="bg-primary text-white">
+      <div class={`${wrap} py-16`}>
+        <h2 class="text-3xl md:text-4xl font-extrabold">Come funziona</h2>
+        <ol class="mt-8 grid gap-8 md:grid-cols-3">
+          {
+            steps.map((step, index) => (
+              <li class="border-t-4 border-accent pt-5">
+                <span class="font-display text-6xl font-extrabold leading-none text-accent">{index + 1}</span>
+                <h3 class="mt-3 mb-2 font-display text-2xl font-extrabold">{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
 
-  <ContactSection
-    hasBreadcrumbs={false}
-    formHiddenFields={{ campaign: "Prova gratuita" }}
-    formDefaultMessage="Ciao, sono interessato alla prova gratuita. Mi interessa la subacquea o l’apnea e vorrei concordare una data."
-  />
+    <section class={`${wrap} py-16`}>
+      <h2 class={h2}>Cosa portare</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {
+          bring.map((item) => (
+            <div class="rounded-2xl bg-surface p-7">
+              <h3 class="mb-2 font-display text-xl font-extrabold">{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="border-t border-surface">
+      <div class={`${wrap} py-16`}>
+        <h2 class={h2}>Preferisci parlare con noi?</h2>
+        <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            club?.phone && (
+              <div>
+                <h3 class="text-sm font-bold">{pagesData.contact.contactLabels.phone}</h3>
+                <a href={`tel:${club.phone.replace(/\s/g, "")}`} class={contactLink}>{club.phone}</a>
+                {club.phoneSchedule && <p class="text-sm">{club.phoneSchedule}</p>}
+              </div>
+            )
+          }
+          {
+            club?.whatsapp && club.whatsapp.length > 0 && (
+              <div class="flex flex-col items-start">
+                <h3 class="text-sm font-bold">{pagesData.contact.contactLabels.whatsapp}</h3>
+                {club.whatsapp.map((number) => (
+                  <a
+                    href={buildWhatsAppUrl(number, whatsAppMessage)}
+                    class={contactLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {number}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+          {
+            club?.email && (
+              <div>
+                <h3 class="text-sm font-bold">{pagesData.contact.contactLabels.email}</h3>
+                <a href={`mailto:${club.email}`} class={`${contactLink} break-all`}>{club.email}</a>
+              </div>
+            )
+          }
+          {
+            club?.address && (
+              <div>
+                <h3 class="text-sm font-bold">{pagesData.contact.contactLabels.address}</h3>
+                <a
+                  href={club.addressLink}
+                  class="inline-flex min-h-11 items-center font-bold hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {club.address}
+                </a>
+                {openingHoursLine && <p class="text-sm">{openingHoursLine}</p>}
+              </div>
+            )
+          }
+        </div>
+        {
+          socials.length > 0 && (
+            <div class="mt-6 flex flex-wrap items-center gap-x-6">
+              <span class="text-sm font-bold">Seguici</span>
+              {socials.map((social) => (
+                <a href={social.url} class="inline-flex min-h-11 items-center font-bold hover:underline" target="_blank" rel="noopener noreferrer">
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </div>
 </Layout>
+
+<script>
+  // I pulsanti "Scegli..." riportano al form con la prova già selezionata.
+  document.querySelectorAll<HTMLAnchorElement>("[data-choose]").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.querySelector<HTMLInputElement>(`[data-choice="${link.dataset.choose}"]`)?.click();
+    });
+  });
+</script>
