@@ -286,7 +286,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
 <style>
   /* --- Instagram landing: dive-log / promo-ticket aesthetic (page-scoped) --- */
   :global(body) {
-    background: #f7f8fb;
+    background: #dce8eb;
   }
 
   .ig-hero {
@@ -309,9 +309,9 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     position: absolute;
     inset: -2px;
     background:
-      radial-gradient(1200px 900px at 12% 10%, rgba(255, 153, 28, 0.22), transparent 55%),
-      radial-gradient(900px 700px at 85% 18%, rgba(120, 210, 220, 0.22), transparent 55%),
-      linear-gradient(180deg, rgba(8, 14, 28, 0.55), rgba(8, 14, 28, 0.75));
+      radial-gradient(1200px 900px at 12% 10%, rgba(55, 185, 196, 0.22), transparent 55%),
+      radial-gradient(900px 700px at 85% 18%, rgba(55, 185, 196, 0.22), transparent 55%),
+      linear-gradient(180deg, rgba(0, 36, 105, 0.55), rgba(0, 36, 105, 0.75));
   }
 
   .ig-hero__veil::before {
@@ -385,8 +385,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     height: 0.55rem;
     border-radius: 999px;
     background: radial-gradient(circle at 35% 35%, #fff, rgba(255, 255, 255, 0.25) 55%, transparent 70%),
-      radial-gradient(circle at 70% 65%, rgba(120, 210, 220, 0.9), rgba(120, 210, 220, 0.15) 60%, transparent 72%);
-    box-shadow: 0 0 0 6px rgba(120, 210, 220, 0.07);
+      radial-gradient(circle at 70% 65%, rgba(55, 185, 196, 0.9), rgba(55, 185, 196, 0.15) 60%, transparent 72%);
+    box-shadow: 0 0 0 6px rgba(55, 185, 196, 0.07);
   }
 
   .ig-title {
@@ -412,8 +412,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     bottom: -0.14em;
     height: 0.26em;
     border-radius: 999px;
-    background: linear-gradient(90deg, rgba(255, 153, 28, 0.9), rgba(255, 209, 102, 0.9));
-    filter: drop-shadow(0 10px 14px rgba(255, 153, 28, 0.25));
+    background: linear-gradient(90deg, rgba(55, 185, 196, 0.9), rgba(55, 185, 196, 0.9));
+    filter: drop-shadow(0 10px 14px rgba(55, 185, 196, 0.25));
     z-index: -1;
     opacity: 0.9;
   }
@@ -492,17 +492,17 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   }
 
   .ig-cta--primary {
-    background: linear-gradient(180deg, #ffb35d, #ff991c);
-    color: #111112;
+    background: linear-gradient(180deg, color-mix(in srgb, #37b9c4 80%, #ffffff), #37b9c4);
+    color: #002469;
     box-shadow:
-      0 26px 60px rgba(255, 153, 28, 0.28),
+      0 26px 60px rgba(55, 185, 196, 0.28),
       inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .ig-cta--primary:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 34px 80px rgba(255, 153, 28, 0.35),
+      0 34px 80px rgba(55, 185, 196, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
 
@@ -536,8 +536,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     border-radius: 22px;
     overflow: hidden;
     background:
-      radial-gradient(500px 260px at 25% 15%, rgba(120, 210, 220, 0.18), transparent 62%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 248, 251, 0.95));
+      radial-gradient(500px 260px at 25% 15%, rgba(55, 185, 196, 0.18), transparent 62%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(220, 232, 235, 0.95));
     border: 1px solid rgba(255, 255, 255, 0.38);
     box-shadow:
       0 40px 90px rgba(0, 0, 0, 0.35),
@@ -549,8 +549,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 18% 22%, rgba(255, 153, 28, 0.16), transparent 55%),
-      radial-gradient(circle at 78% 34%, rgba(56, 0, 153, 0.12), transparent 58%);
+      radial-gradient(circle at 18% 22%, rgba(55, 185, 196, 0.16), transparent 55%),
+      radial-gradient(circle at 78% 34%, rgba(0, 36, 105, 0.12), transparent 58%);
     opacity: 0.9;
     pointer-events: none;
   }
@@ -569,7 +569,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     font-size: 0.88rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(17, 17, 18, 0.72);
+    color: rgba(0, 36, 105, 0.72);
   }
 
   .ig-ticket__stamp {
@@ -578,8 +578,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     justify-content: center;
     padding: 0.4rem 0.55rem;
     border-radius: 999px;
-    background: rgba(17, 17, 18, 0.08);
-    border: 1px solid rgba(17, 17, 18, 0.14);
+    background: rgba(0, 36, 105, 0.08);
+    border: 1px solid rgba(0, 36, 105, 0.14);
     font-weight: 860;
   }
 
@@ -591,13 +591,13 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     margin: 0 0 0.7rem;
     font-weight: 860;
     letter-spacing: -0.01em;
-    color: #111112;
+    color: #002469;
     font-size: 1.25rem;
   }
 
   .ig-ticket__contribution {
     margin: 0;
-    color: rgba(17, 17, 18, 0.78);
+    color: rgba(0, 36, 105, 0.78);
     line-height: 1.6;
   }
 
@@ -617,8 +617,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     transform: translateY(-50%);
     background: repeating-linear-gradient(
       90deg,
-      rgba(17, 17, 18, 0.18) 0px,
-      rgba(17, 17, 18, 0.18) 8px,
+      rgba(0, 36, 105, 0.18) 0px,
+      rgba(0, 36, 105, 0.18) 8px,
       transparent 8px,
       transparent 14px
     );
@@ -631,7 +631,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     margin: 0 0 1rem;
     display: grid;
     gap: 0.65rem;
-    color: rgba(17, 17, 18, 0.78);
+    color: rgba(0, 36, 105, 0.78);
     font-size: 0.98rem;
     line-height: 1.35;
   }
@@ -646,7 +646,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   .ig-checks__icon {
     width: 18px;
     height: 18px;
-    color: hsl(262, 100%, 30%);
+    color: var(--color-primary);
     margin-top: 0.1rem;
   }
 
@@ -661,7 +661,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   .ig-ticket__note {
     margin: 0.65rem 0 0;
     font-size: 0.92rem;
-    color: rgba(17, 17, 18, 0.62);
+    color: rgba(0, 36, 105, 0.72);
   }
 
   .ig-course {
@@ -671,12 +671,12 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   }
 
   .ig-courseCard {
-    border: 1px solid rgba(56, 0, 153, 0.14);
+    border: 1px solid rgba(0, 36, 105, 0.14);
     background:
-      radial-gradient(900px 360px at 12% 0%, rgba(120, 210, 220, 0.25), transparent 55%),
-      radial-gradient(760px 360px at 95% 10%, rgba(255, 153, 28, 0.18), transparent 55%),
+      radial-gradient(900px 360px at 12% 0%, rgba(55, 185, 196, 0.25), transparent 55%),
+      radial-gradient(760px 360px at 95% 10%, rgba(55, 185, 196, 0.18), transparent 55%),
       #ffffff;
-    box-shadow: 0 28px 70px rgba(17, 17, 18, 0.08);
+    box-shadow: 0 28px 70px rgba(0, 36, 105, 0.08);
   }
 
   .ig-courseGrid {
@@ -700,15 +700,15 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     align-items: center;
     justify-content: center;
     background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), transparent 60%),
-      linear-gradient(180deg, hsl(262, 100%, 30%), hsl(262, 40%, 24%));
+      linear-gradient(180deg, var(--color-primary), var(--color-secondary));
     box-shadow:
-      0 16px 34px rgba(56, 0, 153, 0.22),
+      0 16px 34px rgba(0, 36, 105, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   .ig-courseLead {
     margin: 0.35rem 0 0;
-    color: rgba(56, 0, 153, 0.85);
+    color: rgba(0, 36, 105, 0.85);
     font-weight: 720;
   }
 
@@ -727,7 +727,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     align-items: center;
     padding: 0.85rem 0.9rem;
     border-radius: 16px;
-    border: 1px solid rgba(17, 17, 18, 0.08);
+    border: 1px solid rgba(0, 36, 105, 0.08);
     background: rgba(255, 255, 255, 0.7);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
@@ -735,11 +735,11 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   .ig-steps__n {
     font-weight: 920;
     letter-spacing: 0.08em;
-    color: rgba(56, 0, 153, 0.75);
+    color: rgba(0, 36, 105, 0.75);
   }
 
   .ig-steps__t {
-    color: rgba(17, 17, 18, 0.78);
+    color: rgba(0, 36, 105, 0.78);
     line-height: 1.35;
   }
 
@@ -754,11 +754,11 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   .ig-photoFrame {
     border-radius: 18px;
     overflow: hidden;
-    border: 1px solid rgba(17, 17, 18, 0.12);
+    border: 1px solid rgba(0, 36, 105, 0.12);
     box-shadow:
       0 22px 55px rgba(0, 0, 0, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    background: #111112;
+    background: #002469;
   }
 
   .ig-photoFrame img {
@@ -770,16 +770,16 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
 
   .ig-asideCaption {
     margin: 0.9rem 0 0;
-    color: rgba(17, 17, 18, 0.68);
+    color: rgba(0, 36, 105, 0.68);
     line-height: 1.5;
   }
 
   .ig-faq {
     border-radius: 18px;
-    border: 1px solid rgba(56, 0, 153, 0.12);
+    border: 1px solid rgba(0, 36, 105, 0.12);
     background: #ffffff;
     box-shadow:
-      0 18px 55px rgba(17, 17, 18, 0.06),
+      0 18px 55px rgba(0, 36, 105, 0.06),
       inset 0 1px 0 rgba(255, 255, 255, 0.6);
     overflow: hidden;
   }
@@ -792,7 +792,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    color: #111112;
+    color: #002469;
     font-weight: 820;
   }
 
@@ -807,8 +807,8 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
   .ig-faq__chev {
     width: 12px;
     height: 12px;
-    border-right: 2px solid rgba(17, 17, 18, 0.62);
-    border-bottom: 2px solid rgba(17, 17, 18, 0.62);
+    border-right: 2px solid rgba(0, 36, 105, 0.62);
+    border-bottom: 2px solid rgba(0, 36, 105, 0.62);
     transform: rotate(45deg);
     transition: transform 180ms ease;
     flex: 0 0 auto;
@@ -821,7 +821,7 @@ if (!course) throw new Error("Corso di 1° grado ARA non disponibile per la land
 
   .ig-faq__a {
     padding: 0 1.05rem 1.05rem;
-    color: rgba(17, 17, 18, 0.72);
+    color: rgba(0, 36, 105, 0.72);
     line-height: 1.6;
   }
 

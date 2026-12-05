@@ -10,6 +10,13 @@ interface FooterContent {
     affiliation: string;
   };
   policyLinks: { text: string; href: string }[];
+  affiliationLogos: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    lightBackground?: boolean;
+  }[];
 }
 
 export const footerData: FooterContent = {
@@ -21,6 +28,22 @@ export const footerData: FooterContent = {
   copyright: {
     affiliation: "Affiliato FIPSAS/CMAS • Riconosciuto CONI",
   },
+  affiliationLogos: [
+    {
+      src: "/media/images/affiliations/fipsas.png",
+      alt: "FIPSAS - Federazione Italiana Pesca Sportiva e Attività Subacquee",
+      width: 213,
+      height: 64,
+    },
+    {
+      src: "/media/images/affiliations/cmas.png",
+      alt: "CMAS - Confédération Mondiale des Activités Subaquatiques",
+      width: 58,
+      height: 64,
+      // Logo blu scuro: serve un fondo chiaro sul footer
+      lightBackground: true,
+    },
+  ],
   policyLinks: [
     { text: pagesData.safeguarding.shortTitle, href: pagesData.safeguarding.path },
   ],

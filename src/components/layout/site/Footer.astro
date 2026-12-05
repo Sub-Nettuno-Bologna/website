@@ -17,13 +17,19 @@ const contactLines = clubData
       clubData.clubName,
       footerData.legal.form,
       clubData.address,
-      footerData.legal.registeredOffice,
       clubData.phone ? `Tel. ${clubData.phone}` : "",
       openingHoursLine,
-      clubData.cf ? `C.F. ${clubData.cf}` : "",
-      clubData.piva ? `P.IVA ${clubData.piva}` : "",
       clubData.email,
       footerData.legal.pec,
+    ].filter(Boolean)
+  : [];
+
+// Dati legali, mostrati sotto il copyright
+const legalLines = clubData
+  ? [
+      footerData.legal.registeredOffice,
+      clubData.cf ? `C.F. ${clubData.cf}` : "",
+      clubData.piva ? `P.IVA ${clubData.piva}` : "",
     ].filter(Boolean)
   : [];
 
@@ -39,12 +45,15 @@ const footerSections = [
   },
   {
     title: "Club",
-    links: headerData.navigation.filter((item: any) => item.label !== "Corsi").map(makeLink),
+    links: [
+      ...headerData.navigation.filter((item: any) => item.label !== "Corsi").map(makeLink),
+      ...footerData.policyLinks,
+    ],
   },
 ];
 ---
 
-<footer class="bg-secondary text-white" role="contentinfo">
+<footer class="bg-primary text-white" role="contentinfo">
   <SectionContainer background="default" padding="md" customClass="!bg-transparent">
     <div class="grid md:grid-cols-4 gap-8">
       <div>
@@ -84,22 +93,32 @@ const footerSections = [
         &copy; {new Date().getFullYear()}{" "}
         {clubData?.clubName || ""} Bologna. Tutti i diritti riservati.
       </p>
-      <p class="mt-2">{footerData.copyright.affiliation}</p>
       {
-        footerData.policyLinks.length > 0 && (
-          <nav class="mt-4" aria-label="Informazioni istituzionali">
-            <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              {footerData.policyLinks.map((link) => (
-                <li>
-                  <a href={link.href} class="hover:text-white underline-offset-2 hover:underline">
-                    {link.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        legalLines.length > 0 && (
+          <ul class="mt-2 flex flex-col items-center gap-1 md:flex-row md:flex-wrap md:justify-center md:gap-x-4">
+            {legalLines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
         )
       }
+      <p class="mt-2">{footerData.copyright.affiliation}</p>
+      <ul class="mt-4 flex flex-wrap items-center justify-center gap-6">
+        {
+          footerData.affiliationLogos.map((logo) => (
+            <li class={logo.lightBackground ? "rounded-lg bg-white p-2" : ""}>
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </SectionContainer>
 </footer>

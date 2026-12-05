@@ -37,7 +37,7 @@ const ogImage = seoData?.organization?.image
   : new URL("/android-chrome-512x512.png", Astro.site).href;
 
 const siteName = "Club Sub Nettuno";
-const themeColor = "#380099";
+const themeColor = "#002469";
 const rawCanonicalPath = canonicalPath ?? Astro.url.pathname;
 // Pages are reachable with and without a trailing slash: always canonicalize to the slash form.
 const normalizedCanonicalPath = rawCanonicalPath.endsWith("/") ? rawCanonicalPath : `${rawCanonicalPath}/`;
@@ -70,18 +70,17 @@ const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site).href;
     <meta name="apple-mobile-web-app-title" content={siteName} />
 
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400..700&display=swap"
+      href="https://use.typekit.net/siq2evd.css"
       rel="preload"
       as="style"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400..700&display=swap"
+        href="https://use.typekit.net/siq2evd.css"
         rel="stylesheet"
       />
     </noscript>

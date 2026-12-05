@@ -60,8 +60,13 @@ const colorClassMap: Record<ColorToken, string> = {
   "gray-600": "text-gray-600",
   "primary-content": "text-primary-content",
   white: "text-white",
-  "tertiary-strong": "text-[#111112]", // fallback until token exists
+  "tertiary-strong": "text-primary",
 };
+
+// I titoli in tinta blu usano Blu Profondo
+const titleClass = ["primary", "secondary", "tertiary"].includes(titleColor)
+  ? "text-tertiary"
+  : colorClassMap[titleColor];
 
 const clubData = await getClubData();
 const Heading = headingLevel;
@@ -78,7 +83,7 @@ const Heading = headingLevel;
 <div class={`${centered ? "text-center" : ""} mb-16`}>
   {
     title && showTitle && (
-      <Heading class={`${titleSizes[titleSize]} font-bold ${colorClassMap[titleColor]} mb-8`}>
+      <Heading class={`${titleSizes[titleSize]} font-bold ${titleClass} mb-8`}>
         <span class="relative inline-block">
           {title}
           <svg
@@ -91,13 +96,13 @@ const Heading = headingLevel;
           >
             <defs>
               <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color={`hsl(var(--color-primary))`} />
-                <stop offset="100%" stop-color={`hsl(var(--color-info))`} />
+                <stop offset="0%" stop-color={`var(--color-brand)`} />
+                <stop offset="100%" stop-color={`var(--color-accent)`} />
               </linearGradient>
             </defs>
             <path
               d="M2 6 C 25 9, 75 9, 98 6"
-              stroke={`hsl(var(--color-primary))`}
+              stroke={`var(--color-brand)`}
               stroke-opacity="0.15"
               stroke-width="6"
               fill="none"
