@@ -92,6 +92,26 @@ export default defineType({
             description: 'Costo dell\'evento (0 per eventi gratuiti)'
         },
         {
+            name: 'attachments',
+            title: 'Allegati',
+            type: 'array',
+            description: 'File scaricabili (es. programma in PDF) mostrati in fondo alla pagina dell\'evento',
+            of: [
+                {
+                    type: 'file',
+                    title: 'Allegato',
+                    fields: [
+                        {
+                            name: 'title',
+                            title: 'Nome visualizzato',
+                            type: 'string',
+                            description: 'Es. "Programma completo". Se vuoto viene mostrato il nome del file.'
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             name: 'featured',
             title: 'In evidenza',
             type: 'boolean',

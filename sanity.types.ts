@@ -120,6 +120,13 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
 export type Event = {
   _id: string;
   _type: "event";
@@ -145,6 +152,13 @@ export type Event = {
   registrationRequired?: boolean;
   registrationDeadline?: string;
   price?: number;
+  attachments?: Array<{
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    title?: string;
+    _type: "file";
+    _key: string;
+  }>;
   featured?: boolean;
 };
 
@@ -564,6 +578,7 @@ export type AllSanitySchemaTypes =
   | Seo
   | SanityImageCrop
   | SanityImageHotspot
+  | SanityFileAssetReference
   | Event
   | PortableText
   | Slug

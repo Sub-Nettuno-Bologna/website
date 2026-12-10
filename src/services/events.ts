@@ -117,7 +117,20 @@ export async function getEvents(options?: EventListOptions): Promise<Event[]> {
   return await fetchList<Event>(EVENTS_QUERY);
 }
 
-export async function getEventBySlug(slug: string): Promise<Event | null> {
+export type EventAttachment = {
+  _key: string;
+  title?: string | null;
+  url?: string | null;
+  originalFilename?: string | null;
+  extension?: string | null;
+  size?: number | null;
+};
+
+export type EventWithAttachments = Omit<Event, "attachments"> & {
+  attachments?: EventAttachment[] | null;
+};
+
+export async function getEventBySlug(slug: string): Promise<EventWithAttachments | null> {
   const EVENT_QUERY = `*[
       _type == "event" && slug.current == $slug
     ][0] {
@@ -138,9 +151,17 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
       price,
       publishedAt,
       _createdAt,
-      featured
+      featured,
+      attachments[]{
+        _key,
+        title,
+        "url": asset->url,
+        "originalFilename": asset->originalFilename,
+        "extension": asset->extension,
+        "size": asset->size
+      }
     }`;
-  return await fetchOne<Event>(EVENT_QUERY, { slug });
+  return await fetchOne<EventWithAttachments>(EVENT_QUERY, { slug });
 }
 
 export async function getAllEventsForStaticPaths(): Promise<Event[]> {

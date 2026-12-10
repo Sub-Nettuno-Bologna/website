@@ -1,14 +1,14 @@
 ---
-import type { Event } from "../../../sanity.types";
+import type { EventWithAttachments } from "@/services/events";
 import { formatDate, formatPriceEUR, isPast, isRegistrationClosed } from "@/lib/utils";
 import PostArticle from "@/features/posts/PostArticle.astro";
-import { Calendar, MapPin, Users, Tag, Clock } from "@lucide/astro";
+import { Calendar, MapPin, Users, Tag, Clock, FileText, Download } from "@lucide/astro";
 import { pagesData } from "@/data/pages";
 
 const eventLabels = pagesData.eventi.labels;
 
 export interface Props {
-  post: Event;
+  post: EventWithAttachments;
   backUrl: string;
 }
 
@@ -19,6 +19,14 @@ const isRegClosed = isRegistrationClosed({
   registrationRequired: post.registrationRequired,
   registrationDeadline: post.registrationDeadline,
 });
+
+const attachments = (post.attachments ?? []).filter((file) => file?.url);
+
+function formatFileSize(bytes?: number | null): string | undefined {
+  if (!bytes) return undefined;
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
+}
 ---
 
 <PostArticle
@@ -81,7 +89,7 @@ const isRegClosed = isRegistrationClosed({
         }
 
         {
-          post.price && (
+          typeof post.price === "number" && (
             <div class="flex items-start gap-3 text-gray-700">
               <Tag class="h-5 w-5 text-primary" aria-hidden="true" />
               <div>
@@ -128,4 +136,40 @@ const isRegClosed = isRegistrationClosed({
       </dl>
     </div>
   </div>
+
+  {
+    attachments.length > 0 && (
+      <section slot="after-content" class="mt-10" aria-labelledby="event-attachments-title">
+        <h2 id="event-attachments-title" class="text-2xl font-semibold text-gray-900 mb-4">
+          {eventLabels.attachments}
+        </h2>
+        <ul class="space-y-3">
+          {attachments.map((file) => {
+            const name = file.title || file.originalFilename || eventLabels.attachmentFallback;
+            const meta = [file.extension?.toUpperCase(), formatFileSize(file.size)]
+              .filter(Boolean)
+              .join(" · ");
+            return (
+              <li>
+                <a
+                  href={`${file.url}?dl=${encodeURIComponent(file.originalFilename || "")}`}
+                  target="_blank"
+                  rel="noopener"
+                  class="group flex items-center gap-4 rounded-xl border border-gray-200 bg-white/70 px-5 py-4 transition-colors hover:border-primary"
+                >
+                  <FileText class="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                  <span class="flex-1 min-w-0">
+                    <span class="block font-medium text-gray-900 group-hover:text-primary">{name}</span>
+                    {meta && <span class="block text-sm text-gray-500">{meta}</span>}
+                  </span>
+                  <Download class="h-5 w-5 shrink-0 text-gray-400 group-hover:text-primary" aria-hidden="true" />
+                  <span class="sr-only">{eventLabels.download}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
 </PostArticle>

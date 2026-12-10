@@ -127,6 +127,9 @@ export interface PagesData {
       registrationBy: string;
       registrationClosed: string;
       registrationRequired: string;
+      attachments: string;
+      attachmentFallback: string;
+      download: string;
     };
   };
   courseDetail: {
@@ -301,6 +304,9 @@ export const pagesData: PagesData = {
       registrationBy: "entro",
       registrationClosed: "Iscrizioni terminate",
       registrationRequired: "obbligatoria",
+      attachments: "Allegati",
+      attachmentFallback: "Allegato",
+      download: "Scarica",
     },
   },
   courseDetail: {
