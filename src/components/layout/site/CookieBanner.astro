@@ -1,0 +1,131 @@
+---
+import Button from "@/components/primitives/Button.astro";
+
+const options = [
+  {
+    name: "analytics",
+    label: "Statistiche",
+    text: "Ci dicono quali pagine vengono visitate.",
+  },
+  {
+    name: "marketing",
+    label: "Marketing",
+    text: "Misurano i nostri annunci e li rendono più adatti a te.",
+  },
+];
+---
+
+<section
+  id="cookie-banner"
+  hidden
+  aria-labelledby="cookie-banner-title"
+  class="fixed inset-x-4 bottom-4 z-[55] mx-auto max-h-[calc(100dvh-2rem)] max-w-md overflow-y-auto rounded-2xl border border-info bg-white p-4 text-sm text-primary shadow-2xl"
+>
+  <form>
+    <h2 id="cookie-banner-title" tabindex="-1" class="text-base font-extrabold outline-none">
+      Cookie
+    </h2>
+
+    <p class="mt-1">
+      Ci aiutano a capire come va il sito e a farci conoscere.
+      <a href="/privacy/" class="block w-fit font-bold underline">Privacy e cookie</a>
+    </p>
+
+    <fieldset data-consent-options hidden class="mt-3">
+      <legend class="sr-only">Preferenze cookie</legend>
+      <div class="space-y-2 rounded-xl bg-surface p-3">
+        <p>
+          <strong>Necessari</strong>: sempre attivi. Servono a ricordare la tua scelta.
+        </p>
+        {
+          options.map((option) => (
+            <div class="flex items-start gap-3">
+              <input
+                type="checkbox"
+                checked
+                id={`cookie-${option.name}`}
+                name={option.name}
+                aria-describedby={`cookie-${option.name}-text`}
+                class="size-5 shrink-0 accent-primary"
+              />
+              <div>
+                <label for={`cookie-${option.name}`} class="font-bold">
+                  {option.label}
+                </label>
+                <p id={`cookie-${option.name}-text`}>{option.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div data-consent-start class="mt-3 flex flex-wrap gap-2">
+      <Button size="sm" class="text-sm" data-consent="accept">Accetta tutti</Button>
+      <Button size="sm" class="text-sm" variant="outline" data-consent="manage">
+        Gestisci preferenze
+      </Button>
+    </div>
+    <div data-consent-options hidden class="mt-3 flex flex-wrap gap-2">
+      <Button size="sm" class="text-sm" buttonType="submit">Salva preferenze</Button>
+      <Button size="sm" class="text-sm" variant="outline" data-consent="reject">Rifiuta tutti</Button>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { readConsent, saveConsent, type ConsentChoice } from "@/lib/consent";
+
+  const banner = document.getElementById("cookie-banner") as HTMLElement;
+  const form = banner.querySelector("form") as HTMLFormElement;
+  const title = banner.querySelector("h2") as HTMLHeadingElement;
+  const start = banner.querySelector("[data-consent-start]") as HTMLElement;
+  const options = banner.querySelectorAll<HTMLElement>("[data-consent-options]");
+  const analytics = form.elements.namedItem("analytics") as HTMLInputElement;
+  const marketing = form.elements.namedItem("marketing") as HTMLInputElement;
+  let opener: HTMLElement | null = null;
+
+  const showOptions = (visible: boolean) => {
+    start.hidden = visible;
+    options.forEach((element) => {
+      element.hidden = !visible;
+    });
+  };
+
+  const choose = (choice: ConsentChoice) => {
+    saveConsent(choice);
+    banner.hidden = true;
+    opener?.focus();
+    opener = null;
+  };
+
+  banner.querySelector('[data-consent="reject"]')?.addEventListener("click", () => {
+    choose({ analytics: false, marketing: false });
+  });
+  banner.querySelector('[data-consent="accept"]')?.addEventListener("click", () => {
+    choose({ analytics: true, marketing: true });
+  });
+  banner.querySelector('[data-consent="manage"]')?.addEventListener("click", () => {
+    showOptions(true);
+    analytics.focus();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    choose({ analytics: analytics.checked, marketing: marketing.checked });
+  });
+
+  // Riapertura dal footer o dall'informativa, con la scelta attuale già impostata.
+  document.querySelectorAll<HTMLElement>("[data-cookie-settings]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const current = readConsent();
+      analytics.checked = current?.analytics ?? true;
+      marketing.checked = current?.marketing ?? true;
+      opener = button;
+      showOptions(true);
+      banner.hidden = false;
+      title.focus();
+    });
+  });
+
+  if (!readConsent()) banner.hidden = false;
+</script>

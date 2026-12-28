@@ -77,6 +77,13 @@ const footerSections = [
                   </a>
                 </li>
               ))}
+              {section.title === "Club" && (
+                <li>
+                  <button type="button" data-cookie-settings class="cursor-pointer hover:text-white">
+                    Preferenze cookie
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         ))

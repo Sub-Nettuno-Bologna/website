@@ -1,0 +1,181 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionContainer from "@/components/layout/Section.astro";
+import SectionHeader from "@/components/layout/SectionHeader.astro";
+import Button from "@/components/primitives/Button.astro";
+import { footerData } from "@/data/footer";
+import { getClubData } from "@/services/club";
+
+const club = await getClubData();
+const clubName = club?.clubName || "Club Sub Nettuno";
+const email = club?.email || "info@subnettuno.it";
+
+const cookies = [
+  { name: "cookie-consent", type: "Necessario", purpose: "Ricorda la tua scelta sui cookie (memoria del browser)", duration: "6 mesi" },
+  { name: "_ga, _ga_*", type: "Statistiche", purpose: "Google Analytics: distingue le visite e conta le pagine viste", duration: "2 anni" },
+  { name: "_gcl_au e altri _gcl_*", type: "Marketing", purpose: "Google Ads: collega una richiesta all’annuncio che l’ha generata", duration: "90 giorni" },
+  { name: "IDE (doubleclick.net)", type: "Marketing", purpose: "Cookie di Google per misurare e personalizzare gli annunci", duration: "13 mesi" },
+];
+
+const providers = [
+  { name: "Vercel", use: "ospita il sito e conta le visite in forma aggregata, senza cookie" },
+  { name: "Resend", use: "ci recapita via email i messaggi inviati dal modulo" },
+  { name: "Sanity", use: "fornisce testi e immagini del sito" },
+  { name: "Adobe Fonts", use: "fornisce i caratteri tipografici" },
+  { name: "Google", use: "gestisce gli strumenti di misura (Tag Manager), le statistiche (Analytics) e gli annunci (Ads)" },
+];
+
+const h2 = "text-2xl font-semibold text-secondary mb-4";
+const link = "text-primary font-medium underline";
+---
+
+<Layout
+  title="Privacy e cookie | Club Sub Nettuno"
+  description="Quali dati raccoglie il sito del Club Sub Nettuno, perché, per quanto tempo e come gestire i cookie o esercitare i tuoi diritti."
+>
+  <SectionContainer id="privacy" background="white" padding="lg">
+    <SectionHeader
+      title="Privacy e cookie"
+      headingLevel="h1"
+      subtitle="Quali dati raccogliamo, perché e come puoi controllarli"
+      titleColor="secondary"
+      subtitleColor="gray-600"
+      titleSize="xl"
+      hasBreadcrumbs={true}
+    />
+
+    <div class="max-w-3xl mx-auto mt-12 space-y-12 text-gray-700 leading-relaxed">
+      <section>
+        <h2 class={h2}>In breve</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Usiamo i dati che ci scrivi per risponderti.</li>
+          <li>I cookie di statistica e marketing si attivano solo se li accetti.</li>
+          <li>Non vendiamo i tuoi dati.</li>
+          <li>Puoi cambiare idea o chiederci di cancellare i dati in qualsiasi momento.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class={h2}>Chi è il titolare</h2>
+        <p>
+          {clubName}, {footerData.legal.form}. {footerData.legal.registeredOffice}.
+          {club?.cf && ` C.F. ${club.cf}.`}
+          {club?.piva && ` P.IVA ${club.piva}.`}
+        </p>
+        <p class="mt-2">
+          Per qualsiasi domanda sui tuoi dati scrivi a <a href={`mailto:${email}`} class={link}>{email}</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={h2}>Quali dati trattiamo e perché</h2>
+        <dl class="space-y-4">
+          <div>
+            <dt class="font-bold">Modulo di contatto</dt>
+            <dd>
+              Nome, email, messaggio e, se vuoi, telefono. Ci servono per rispondere alla tua
+              richiesta (art. 6.1.b GDPR). Senza nome, email e messaggio non possiamo risponderti. Li
+              conserviamo per il tempo necessario a gestire la richiesta e gli eventuali obblighi di
+              legge che ne derivano.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">Email, telefono e WhatsApp</dt>
+            <dd>
+              Se ci contatti direttamente usiamo i tuoi dati per lo stesso scopo. Su WhatsApp vale
+              anche l’informativa di WhatsApp.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">Dati tecnici di navigazione</dt>
+            <dd>
+              Indirizzo IP, tipo di browser e pagine richieste. Servono a far funzionare il sito, a
+              proteggerlo e a contare le visite in forma aggregata (legittimo interesse, art. 6.1.f
+              GDPR).
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">Statistiche e marketing</dt>
+            <dd>
+              Solo con il tuo consenso (art. 6.1.a GDPR). Se accetti il marketing, Google può ricevere
+              anche i contatti che inserisci nel modulo, trasformati in un codice (hash), per
+              collegare la richiesta a un annuncio.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2 class={h2}>Cookie</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="border-b-2 border-info text-primary">
+              <tr>
+                <th scope="col" class="py-2 pr-4">Nome</th>
+                <th scope="col" class="py-2 pr-4">Tipo</th>
+                <th scope="col" class="py-2 pr-4">A cosa serve</th>
+                <th scope="col" class="py-2">Durata</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cookies.map((cookie) => (
+                  <tr class="border-b border-info align-top">
+                    <td class="py-3 pr-4 font-medium">{cookie.name}</td>
+                    <td class="py-3 pr-4">{cookie.type}</td>
+                    <td class="py-3 pr-4">{cookie.purpose}</td>
+                    <td class="py-3 whitespace-nowrap">{cookie.duration}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          Se rifiuti, Google non scrive cookie di statistica o marketing. Riceve comunque segnali
+          tecnici senza cookie, per esempio la pagina visitata, il tipo di browser e la tua scelta sul
+          consenso.
+        </p>
+        <Button class="mt-4" data-cookie-settings>Modifica preferenze cookie</Button>
+      </section>
+
+      <section>
+        <h2 class={h2}>Chi riceve i dati</h2>
+        <p class="mb-4">Oltre a chi nel club risponde alle richieste, usiamo questi fornitori:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          {providers.map((provider) => <li><strong>{provider.name}</strong>: {provider.use}.</li>)}
+        </ul>
+        <p class="mt-4">
+          Alcuni fornitori possono trattare dati negli Stati Uniti. In quel caso il trasferimento si
+          basa sulle garanzie previste dal GDPR, come il Data Privacy Framework UE-USA o le clausole
+          contrattuali standard. Puoi leggere <a
+            href="https://policies.google.com/technologies/partner-sites?hl=it"
+            class={link}
+            target="_blank"
+            rel="noopener noreferrer">come Google usa i dati</a
+          >.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={h2}>I tuoi diritti</h2>
+        <p>
+          Puoi chiederci di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l’uso
+          o di opporti. Puoi anche revocare il consenso ai cookie quando vuoi, senza effetti su quanto
+          fatto prima. Scrivi a <a href={`mailto:${email}`} class={link}>{email}</a>: rispondiamo entro
+          un mese.
+        </p>
+        <p class="mt-2">
+          Se pensi che i tuoi dati non siano trattati correttamente puoi fare reclamo al <a
+            href="https://www.garanteprivacy.it"
+            class={link}
+            target="_blank"
+            rel="noopener noreferrer">Garante per la protezione dei dati personali</a
+          >.
+        </p>
+      </section>
+
+      <p class="text-sm text-gray-600">Ultimo aggiornamento: 28 dicembre 2026.</p>
+    </div>
+  </SectionContainer>
+</Layout>

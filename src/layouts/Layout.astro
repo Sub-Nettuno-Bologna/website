@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import Header from "@/components/layout/site/Header.astro";
 import Footer from "@/components/layout/site/Footer.astro";
+import CookieBanner from "@/components/layout/site/CookieBanner.astro";
 import Wave from "@/components/visuals/animations/Wave.astro";
 import { Seo } from "astro-seo-meta";
 import BaseSeoSchema from "@/seo/BaseSeoSchema.astro";
@@ -47,13 +48,26 @@ const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site).href;
 <!doctype html>
 <html lang="it">
   <head>
-    <!-- Google Tag Manager -->
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KR2XP3K"></script>
+    <!-- Consenso cookie: deve stare prima di Google Tag Manager. La scelta viene salvata da src/lib/consent.ts -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
+      // Google legge solo l'oggetto "arguments": non sostituirlo con i parametri rest.
+      // eslint-disable-next-line prefer-rest-params
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+      try {
+        const saved = JSON.parse(localStorage.getItem('cookie-consent'));
+        if (saved && saved.expires > Date.now()) gtag('consent', 'update', saved.consent);
+      } catch { /* archiviazione non disponibile: resta tutto negato */ }
       gtag('js', new Date());
     </script>
+    <!-- Google Tag Manager -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KR2XP3K"></script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -124,6 +138,7 @@ const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site).href;
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:rounded-md"
       >Salta al contenuto principale</a
     >
+    <CookieBanner />
     <Header />
 
     <main id="content">
@@ -139,5 +154,10 @@ const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site).href;
     <div class="below-the-fold">
       <Footer />
     </div>
+
+    <script>
+      import { trackContactClicks } from "@/lib/tracking";
+      trackContactClicks();
+    </script>
   </body>
 </html>
