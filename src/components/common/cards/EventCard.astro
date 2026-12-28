@@ -4,7 +4,7 @@ import type { Event } from "../../../../sanity.types";
 import FeatureCard from "./FeatureCard.astro";
 import { pagesData } from "@/data/pages";
 import { buildImageUrl } from "@/lib/sanity";
-import { formatDate, isPast, isRegistrationClosed } from "@/lib/utils";
+import { formatDateRange, isPast, isRegistrationClosed } from "@/lib/utils";
 
 export interface Props {
   event: Event;
@@ -13,7 +13,7 @@ export interface Props {
 const { event } = Astro.props;
 
 // Determine event status
-const isConcluded = event.eventDate ? isPast(event.eventDate) : false;
+const isConcluded = event.eventDate ? isPast(event.eventEndDate || event.eventDate) : false;
 const isRegClosed = isRegistrationClosed({
   registrationRequired: event.registrationRequired,
   registrationDeadline: event.registrationDeadline,
@@ -45,7 +45,7 @@ const badges = [
       ? [
           {
             icon: Calendar,
-            text: formatDate(event.eventDate || ""),
+            text: formatDateRange(event.eventDate, event.eventEndDate),
           },
         ]
       : []),

@@ -9,6 +9,13 @@ export function formatDate(
   return date.toLocaleDateString(locale, DATE_FORMATS.long);
 }
 
+/** Multi-day events show both dates; same-day events show just one. */
+export function formatDateRange(start: string | Date, end?: string | Date | null): string {
+  const startLabel = formatDate(start);
+  const endLabel = end ? formatDate(end) : "";
+  return endLabel && endLabel !== startLabel ? `${startLabel} – ${endLabel}` : startLabel;
+}
+
 export function formatDateTime(
   dateInput: string | Date,
   locale: string = DEFAULT_LOCALE

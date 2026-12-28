@@ -26,7 +26,7 @@ export async function getEvents(options?: EventListOptions): Promise<Event[]> {
         select(
           featured == true &&
           defined(eventDate) &&
-          dateTime(eventDate) > now() &&
+          dateTime(coalesce(eventEndDate, eventDate)) > now() &&
           !(
             registrationRequired == true &&
             defined(registrationDeadline) &&
@@ -36,7 +36,7 @@ export async function getEvents(options?: EventListOptions): Promise<Event[]> {
         ) desc,
         select(
           defined(eventDate) &&
-          dateTime(eventDate) > now() &&
+          dateTime(coalesce(eventEndDate, eventDate)) > now() &&
           !(
             registrationRequired == true &&
             defined(registrationDeadline) &&
@@ -75,7 +75,7 @@ export async function getEvents(options?: EventListOptions): Promise<Event[]> {
         select(
           featured == true &&
           defined(eventDate) &&
-          dateTime(eventDate) > now() &&
+          dateTime(coalesce(eventEndDate, eventDate)) > now() &&
           !(
             registrationRequired == true &&
             defined(registrationDeadline) &&
@@ -85,7 +85,7 @@ export async function getEvents(options?: EventListOptions): Promise<Event[]> {
         ) desc,
         select(
           defined(eventDate) &&
-          dateTime(eventDate) > now() &&
+          dateTime(coalesce(eventEndDate, eventDate)) > now() &&
           !(
             registrationRequired == true &&
             defined(registrationDeadline) &&

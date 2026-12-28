@@ -1,6 +1,6 @@
 ---
 import type { EventWithAttachments } from "@/services/events";
-import { formatDate, formatPriceEUR, isPast, isRegistrationClosed } from "@/lib/utils";
+import { formatDate, formatDateRange, formatPriceEUR, isPast, isRegistrationClosed } from "@/lib/utils";
 import PostArticle from "@/features/posts/PostArticle.astro";
 import { Calendar, MapPin, Users, Tag, Clock, FileText, Download } from "@lucide/astro";
 import { pagesData } from "@/data/pages";
@@ -14,7 +14,7 @@ export interface Props {
 
 const { post, backUrl } = Astro.props;
 const deadlineLabel = post.registrationDeadline ? formatDate(post.registrationDeadline) : undefined;
-const isExpired = post.eventDate ? isPast(post.eventDate) : false;
+const isExpired = post.eventDate ? isPast(post.eventEndDate || post.eventDate) : false;
 const isRegClosed = isRegistrationClosed({
   registrationRequired: post.registrationRequired,
   registrationDeadline: post.registrationDeadline,
@@ -69,7 +69,7 @@ function formatFileSize(bytes?: number | null): string | undefined {
               <Calendar class="h-5 w-5 text-primary" aria-hidden="true" />
               <div>
                 <dt class="text-xs uppercase tracking-wide text-gray-500">{eventLabels.date}</dt>
-                <dd class="text-base font-medium">{formatDate(post.eventDate)}</dd>
+                <dd class="text-base font-medium">{formatDateRange(post.eventDate, post.eventEndDate)}</dd>
               </div>
             </div>
           )

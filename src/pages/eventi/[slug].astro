@@ -4,7 +4,7 @@ import EventPost from "@/features/events/EventPost.astro";
 import ContactSection from "@/features/contact/ContactSection.astro";
 import { getEventBySlug, getEvents } from "@/services/events";
 import EventSeoSchema from "@/seo/EventSeoSchema.astro";
-import { formatDate } from "@/lib/formatters";
+import { formatDateRange } from "@/lib/formatters";
 import type { InferGetStaticParamsType } from "astro";
 
 export async function getStaticPaths() {
@@ -24,7 +24,7 @@ if (!event) {
 }
 
 const campaign = event?.title ? `Evento: ${event.title}` : "Evento";
-const eventDateLabel = event?.eventDate ? formatDate(event.eventDate) : "";
+const eventDateLabel = event?.eventDate ? formatDateRange(event.eventDate, event.eventEndDate) : "";
 const defaultMessage = event?.title
   ? `Ciao! Vorrei informazioni sull'evento "${event.title}"${eventDateLabel ? ` del ${eventDateLabel}` : ""}${event?.location ? ` (${event.location})` : ""}.`
   : undefined;
