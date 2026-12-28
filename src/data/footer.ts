@@ -46,5 +46,6 @@ export const footerData: FooterContent = {
   ],
   policyLinks: [
     { text: pagesData.safeguarding.shortTitle, href: pagesData.safeguarding.path },
+    { text: "Privacy e cookie", href: "/privacy/" },
   ],
 };

@@ -151,6 +151,7 @@ const labelClass = showLabels ? "block text-sm font-bold text-primary mb-1.5" : 
 
 <script>
   import { actions } from "astro:actions";
+  import { trackLead } from "@/lib/tracking";
 
   const form = document.getElementById("contact-form") as HTMLFormElement;
   const submitButton = form.querySelector("[data-submit-button]") as HTMLButtonElement;
@@ -199,6 +200,7 @@ const labelClass = showLabels ? "block text-sm font-bold text-primary mb-1.5" : 
       }
 
       // Success
+      trackLead(formData.get("campaign"));
       successMessage.classList.remove("hidden");
       form.reset();
 
